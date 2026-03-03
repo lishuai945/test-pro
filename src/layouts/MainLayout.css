@@ -1,0 +1,8 @@
+.main-layout {
+  position: relative;
+  min-height: 100vh;
+}
+
+.main-layout__content {
+  min-height: 100vh;
+}
