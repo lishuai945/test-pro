@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import NavHeader from '../../components/NavHeader';
 import Avatar from '../../components/Avatar';
 import Badge from '../../components/Badge';
@@ -8,13 +9,14 @@ import './PetProfilePage.css';
 const tabs = ['基本信息', '健康记录', '相册'];
 
 export default function PetProfilePage() {
+  const navigate = useNavigate();
   const { currentPet, healthRecords, photos, activeTab, setActiveTab } = usePetStore();
 
   if (!currentPet) return null;
 
   return (
     <div className="pet-profile">
-      <NavHeader title="我的萌宠" showBack rightIcon="edit" />
+      <NavHeader title="我的萌宠" showBack rightIcon="edit" rightAction={() => navigate('/pet/edit')} />
 
       <div className="pet-profile__hero">
         <Avatar size="2xl" />

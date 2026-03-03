@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import Tag from '../../components/Tag';
 import PostCard from '../../components/PostCard';
 import Input from '../../components/Input';
@@ -5,6 +6,7 @@ import { useCommunityStore } from '../../stores/communityStore';
 import './CommunityPage.css';
 
 export default function CommunityPage() {
+  const navigate = useNavigate();
   const { categories, activeCategory, posts, setActiveCategory, toggleLike } = useCommunityStore();
 
   return (
@@ -44,17 +46,18 @@ export default function CommunityPage() {
 
       <div className="community-page__feed">
         {posts.map((post) => (
-          <PostCard
-            key={post.id}
-            username={post.username}
-            time={post.time}
-            tag={post.tag}
-            content={post.content}
-            likes={post.likes}
-            comments={post.comments}
-            liked={post.liked}
-            onLike={() => toggleLike(post.id)}
-          />
+          <div key={post.id} onClick={() => navigate(`/community/${post.id}`)} style={{ cursor: 'pointer' }}>
+            <PostCard
+              username={post.username}
+              time={post.time}
+              tag={post.tag}
+              content={post.content}
+              likes={post.likes}
+              comments={post.comments}
+              liked={post.liked}
+              onLike={(e?: React.MouseEvent) => { e?.stopPropagation(); toggleLike(post.id); }}
+            />
+          </div>
         ))}
       </div>
     </div>

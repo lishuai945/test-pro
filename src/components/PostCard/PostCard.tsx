@@ -11,7 +11,7 @@ interface PostCardProps {
   likes?: number;
   comments?: number;
   liked?: boolean;
-  onLike?: () => void;
+  onLike?: (e?: React.MouseEvent) => void;
   className?: string;
 }
 

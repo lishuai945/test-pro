@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import Input from '../../components/Input';
 import Card from '../../components/Card';
 import ProductCard from '../../components/ProductCard';
@@ -5,6 +6,7 @@ import { useShopStore } from '../../stores/shopStore';
 import './ShopPage.css';
 
 export default function ShopPage() {
+  const navigate = useNavigate();
   const { categories, recommended, trending, searchValue, setSearchValue } = useShopStore();
 
   return (
@@ -71,7 +73,7 @@ export default function ShopPage() {
         </div>
         <div className="product-grid">
           {recommended.map((p) => (
-            <ProductCard key={p.id} name={p.name} description={p.description} price={p.price} />
+            <ProductCard key={p.id} name={p.name} description={p.description} price={p.price} onClick={() => navigate(`/shop/${p.id}`)} />
           ))}
         </div>
       </div>
@@ -83,7 +85,7 @@ export default function ShopPage() {
         <div className="trending-scroll">
           {trending.map((p) => (
             <div key={p.id} className="trending-item">
-              <ProductCard name={p.name} price={p.price} />
+              <ProductCard name={p.name} price={p.price} onClick={() => navigate(`/shop/${p.id}`)} />
             </div>
           ))}
         </div>
